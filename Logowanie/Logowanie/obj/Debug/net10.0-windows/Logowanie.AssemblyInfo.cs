@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Logowanie")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9b71027abbbf0ecf0189c4f901187509b00193ac")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b6947f63e0b2b14b25c1195086bebfc92631b372")]
 [assembly: System.Reflection.AssemblyProductAttribute("Logowanie")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Logowanie")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
