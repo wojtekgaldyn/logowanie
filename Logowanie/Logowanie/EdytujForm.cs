@@ -33,71 +33,15 @@ namespace Logowanie
 
         private async void buttonEdytujBio_Click(object sender, EventArgs e)
         {
-            using HttpClient klient = new HttpClient();
-            klient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            Uzytkownik uzytkownik = await api.EditProfile("bio", textBoxBio.Text);
+            labelAktualneBio.Text = uzytkownik.Bio;
 
-            var dane = new
-            {
-                bio = textBoxBio.Text,
-            };
-            string daneJson = JsonSerializer.Serialize(dane);
-            using StringContent zawartosc = new StringContent(daneJson, Encoding.UTF8, "application/json");
-
-
-            try
-            {
-                HttpResponseMessage odpowiedzApi = await klient.PatchAsync("https://api.54-36-162-208.sslip.io/api/auth/me", zawartosc);
-                string wynik = await odpowiedzApi.Content.ReadAsStringAsync();
-                if (odpowiedzApi.IsSuccessStatusCode)
-                {
-                    OdpowiedzNaLogowanie odpowiedz = JsonSerializer.Deserialize<OdpowiedzNaLogowanie>(wynik);
-
-                    Uzytkownik uzytkownik = odpowiedz.Uzytkownik;
-                    labelAktualneBio.Text = uzytkownik.Bio;
-                }
-                else
-                {
-                    MessageBox.Show("Nie udało się zmienić bio: " + wynik);
-                }
-            }
-            catch (HttpRequestException ex)
-            {
-                MessageBox.Show("Błąd połączenia: " + ex.Message);
-            }
         }
 
         private async void buttonEdytujNazwe_Click(object sender, EventArgs e)
         {
-            using HttpClient klient = new HttpClient();
-            klient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-
-            var dane = new
-            {
-                displayName = textBoxNazwa.Text,
-            };
-
-            string daneJson = JsonSerializer.Serialize(dane);
-            using StringContent zawartosc = new StringContent(daneJson, Encoding.UTF8, "application/json");
-            try
-            {
-                HttpResponseMessage odpowiedzApi = await klient.PatchAsync("https://api.54-36-162-208.sslip.io/api/auth/me", zawartosc);
-                string wynik = await odpowiedzApi.Content.ReadAsStringAsync();
-                if (odpowiedzApi.IsSuccessStatusCode)
-                {
-                    OdpowiedzNaLogowanie odpowiedz = JsonSerializer.Deserialize<OdpowiedzNaLogowanie>(wynik);
-
-                    Uzytkownik uzytkownik = odpowiedz.Uzytkownik;
-                    labelAktualnaNazwa.Text = uzytkownik.NazwaUzytkownika;
-                }
-                else
-                {
-                    MessageBox.Show("Nie udało się zmienić nazwy: " + wynik);
-                }
-            }
-            catch (HttpRequestException ex)
-            {
-                MessageBox.Show("Błąd połączenia: " + ex.Message);
-            }
+            Uzytkownik uzytkownik = await api.EditProfile("displayName", textBoxNazwa.Text);
+            labelAktualnaNazwa.Text = uzytkownik.NazwaUzytkownika;
         }
 
         private void butonPowrot_Click(object sender, EventArgs e)

@@ -8,8 +8,10 @@ namespace Logowanie
 {
     public class KlientApi
     {
-        private readonly HttpClient klient;
+        private readonly HttpClient client;
         private readonly string token;
+        public const string BaseUrl = "https://api.54-36-162-208.sslip.io";
+        public const string AuthScheme = "Bearer";
 
         public KlientApi(string token)
         {
@@ -18,19 +20,39 @@ namespace Logowanie
                 throw new Exception("Token jest pusty!");
             }
             this.token = token;
-            klient = new HttpClient();
+            client = new HttpClient();
 
-            klient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(AuthScheme, token);
         }
         public async Task<Uzytkownik> PobierzProfil()
         {
-            HttpResponseMessage odpowiedzApi = await klient.GetAsync("https://api.54-36-162-208.sslip.io/api/auth/me");
+            HttpResponseMessage odpowiedzApi = await client.GetAsync($"{BaseUrl}/api/auth/me");
             string wynik = await odpowiedzApi.Content.ReadAsStringAsync();
             if (!odpowiedzApi.IsSuccessStatusCode) {
                 throw new Exception("Nie udało się pobrać profilu: " + wynik);
             }
             OdpowiedzNaLogowanie odpowiedz = JsonSerializer.Deserialize<OdpowiedzNaLogowanie>(wynik);
             return odpowiedz.Uzytkownik;
+        }
+
+        public async Task<Uzytkownik> EditProfile(string field, string value)
+        {
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(AuthScheme, token);
+            var data = new Dictionary<string, string>
+            {
+                { field, value}
+            };
+            string jsonData = JsonSerializer.Serialize(data);
+            using StringContent content = new StringContent(jsonData, Encoding.UTF8, "application/json");
+
+            HttpResponseMessage apiAnswer = await client.PatchAsync($"{BaseUrl}/api/auth/me", content);
+            string result = await apiAnswer.Content.ReadAsStringAsync();
+            if (!apiAnswer.IsSuccessStatusCode)
+            {
+                throw new Exception("Nie udało się edytować profilu: " + result);
+            }
+            OdpowiedzNaLogowanie answer = JsonSerializer.Deserialize<OdpowiedzNaLogowanie>(result);
+            return answer.Uzytkownik;
         }
     }
 }

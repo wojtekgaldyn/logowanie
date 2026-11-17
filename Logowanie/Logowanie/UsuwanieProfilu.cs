@@ -13,23 +13,17 @@ namespace Logowanie
     public partial class UsuwanieProfilu : Form
     {
         private string token;
-        private KlientApi api;
         public UsuwanieProfilu(string token)
         {
             InitializeComponent();
             this.token = token;
-            api = new KlientApi(token);
         }
 
-
-        private void UsuwanieProfilu_Load(object sender, EventArgs e)
-        {
-        }
 
         private async void usunProfilButton_Click(object sender, EventArgs e)
         {
             using HttpClient klient = new HttpClient();
-            klient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            klient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(KlientApi.AuthScheme, token);
             var dane = new
             {
                 password = usunTextBox.Text,
@@ -38,7 +32,7 @@ namespace Logowanie
             using var zawartoscZapytania = new StringContent(daneJson, Encoding.UTF8, "application/json");
             try
             {
-                using var zapytanie = new HttpRequestMessage(HttpMethod.Delete, "https://api.54-36-162-208.sslip.io/api/auth/me");
+                using var zapytanie = new HttpRequestMessage(HttpMethod.Delete, $"{KlientApi.BaseUrl}/api/auth/me");
 
                 zapytanie.Content = zawartoscZapytania;
 

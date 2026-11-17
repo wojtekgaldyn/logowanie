@@ -87,7 +87,7 @@
             textBoxNazwa.Font = new Font("Roboto", 16F, FontStyle.Regular, GraphicsUnit.Pixel);
             textBoxNazwa.Hint = "Podaj nowa nazwe:";
             textBoxNazwa.LeadingIcon = null;
-            textBoxNazwa.Location = new Point(33, 214);
+            textBoxNazwa.Location = new Point(33, 192);
             textBoxNazwa.MaxLength = 50;
             textBoxNazwa.MouseState = MaterialSkin.MouseState.OUT;
             textBoxNazwa.Multiline = false;
@@ -105,7 +105,7 @@
             textBoxBio.Font = new Font("Roboto", 16F, FontStyle.Regular, GraphicsUnit.Pixel);
             textBoxBio.Hint = "Podaj nowe bio:";
             textBoxBio.LeadingIcon = null;
-            textBoxBio.Location = new Point(406, 214);
+            textBoxBio.Location = new Point(406, 192);
             textBoxBio.MaxLength = 50;
             textBoxBio.MouseState = MaterialSkin.MouseState.OUT;
             textBoxBio.Multiline = false;
@@ -132,7 +132,7 @@
             buttonEdytujNazwe.Depth = 0;
             buttonEdytujNazwe.HighEmphasis = true;
             buttonEdytujNazwe.Icon = null;
-            buttonEdytujNazwe.Location = new Point(33, 273);
+            buttonEdytujNazwe.Location = new Point(33, 251);
             buttonEdytujNazwe.Margin = new Padding(4, 6, 4, 6);
             buttonEdytujNazwe.MouseState = MaterialSkin.MouseState.HOVER;
             buttonEdytujNazwe.Name = "buttonEdytujNazwe";
@@ -152,7 +152,7 @@
             buttonEdytujBio.Depth = 0;
             buttonEdytujBio.HighEmphasis = true;
             buttonEdytujBio.Icon = null;
-            buttonEdytujBio.Location = new Point(406, 273);
+            buttonEdytujBio.Location = new Point(406, 251);
             buttonEdytujBio.Margin = new Padding(4, 6, 4, 6);
             buttonEdytujBio.MouseState = MaterialSkin.MouseState.HOVER;
             buttonEdytujBio.Name = "buttonEdytujBio";
@@ -177,7 +177,7 @@
             butonPowrot.MouseState = MaterialSkin.MouseState.HOVER;
             butonPowrot.Name = "butonPowrot";
             butonPowrot.NoAccentTextColor = Color.Empty;
-            butonPowrot.Size = new Size(209, 36);
+            butonPowrot.Size = new Size(149, 36);
             butonPowrot.TabIndex = 16;
             butonPowrot.Text = "Wroc do profilu";
             butonPowrot.Type = MaterialSkin.Controls.MaterialButton.MaterialButtonType.Contained;

@@ -115,7 +115,6 @@
             Controls.Add(label1);
             Name = "UsuwanieProfilu";
             Text = "UsuwanieProfilu";
-            Load += UsuwanieProfilu_Load;
             ResumeLayout(false);
             PerformLayout();
         }

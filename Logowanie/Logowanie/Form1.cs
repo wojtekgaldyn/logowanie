@@ -25,7 +25,7 @@ namespace Logowanie
             using var zawartoscZapytania = new StringContent(daneJson, Encoding.UTF8, "application/json");
             try
             {
-                HttpResponseMessage response = await klient.PostAsync("https://api.54-36-162-208.sslip.io/api/auth/login", zawartoscZapytania);
+                HttpResponseMessage response = await klient.PostAsync($"{KlientApi.BaseUrl}/api/auth/login", zawartoscZapytania);
                 string wynik = await response.Content.ReadAsStringAsync();
                 if (response.IsSuccessStatusCode)
                 {
@@ -73,7 +73,7 @@ namespace Logowanie
 
             try
             {
-                HttpResponseMessage odpowiedz = await klient.PostAsync("https://api.54-36-162-208.sslip.io/api/auth/register", zawartosc);
+                HttpResponseMessage odpowiedz = await klient.PostAsync($"{KlientApi.BaseUrl}/api/auth/register", zawartosc);
                 string wynik = await odpowiedz.Content.ReadAsStringAsync();
                 if (odpowiedz.IsSuccessStatusCode)
                 {

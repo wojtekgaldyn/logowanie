@@ -8,7 +8,6 @@ using System.Windows.Forms;
 using System.Text.Json;
 using System.Net.Http.Headers;
 using Microsoft.VisualBasic.ApplicationServices;
-
 namespace Logowanie
 {
     public partial class ProfilForm : Form
@@ -26,20 +25,14 @@ namespace Logowanie
             Uzytkownik uzytkownik = await api.PobierzProfil();
             materialListView1.Columns.Clear();
             materialListView1.Items.Clear();
-
-            // 2. Dodawanie kolumn (Nazwa kolumny, Szerokość w pikselach, Wyrównanie tekstu)
             materialListView1.Columns.Add("", 200, HorizontalAlignment.Left);
             materialListView1.Columns.Add("", 500, HorizontalAlignment.Left);
-
-            // 3. Tworzenie i dodawanie wierszy z danymi
             ListViewItem row1 = new ListViewItem("Email:");
             row1.SubItems.Add(uzytkownik.Email);
             ListViewItem row2 = new ListViewItem("Nazwa uzytkownika:");
             row2.SubItems.Add(uzytkownik.NazwaUzytkownika);
             ListViewItem row3 = new ListViewItem("Bio:");
             row3.SubItems.Add(uzytkownik.Bio);
-
-            // 4. Wrzucenie gotowych wierszy do tabeli
             materialListView1.Items.AddRange(new ListViewItem[] { row1, row2, row3 });
         }
 
@@ -55,11 +48,11 @@ namespace Logowanie
         private async void buttonWyloguj_Click_1(object sender, EventArgs e)
         {
             using HttpClient klient = new HttpClient();
-            klient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            klient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(KlientApi.AuthScheme, token);
 
             try
             {
-                HttpResponseMessage odpowiedzApi = await klient.PostAsync("https://api.54-36-162-208.sslip.io/api/auth/logout", null);
+                HttpResponseMessage odpowiedzApi = await klient.PostAsync($"{KlientApi.BaseUrl}/api/auth/logout", null);
                 string wynik = await odpowiedzApi.Content.ReadAsStringAsync();
                 if (!odpowiedzApi.IsSuccessStatusCode)
                 {
