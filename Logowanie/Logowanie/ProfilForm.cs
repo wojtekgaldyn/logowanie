@@ -48,26 +48,15 @@ namespace Logowanie
             }
             catch (ApiException ex)
             {
-                if (ex.StatusCode == HttpStatusCode.Unauthorized)
-                {
-                    MessageBox.Show("Twoja sesja wygasła. Zaloguj się ponownie.");
-                }
-                else if (ex.StatusCode == HttpStatusCode.InternalServerError)
-                {
-                    MessageBox.Show("Serwer ma obecnie problemy.");
-                }
-                else
-                {
-                    MessageBox.Show("Błąd API: " + ex.Message);
-                }
+                ApiErrorHandler.Show(ex, ApiOperation.DownloadProfile);
             }
-            catch (HttpRequestException)
+            catch (HttpRequestException ex)
             {
-                MessageBox.Show("Brak połączenia z serwerem.", "Błąd połączenia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Błąd połączenia: " + ex.Message, "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Nieoczekiwany błąd:\n" + ex.Message,"Błąd ładowania profilu");
+                MessageBox.Show(ex.Message, "Nieoczekiwany błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

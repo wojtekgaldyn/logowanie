@@ -37,7 +37,7 @@ namespace Logowanie
             }
             catch (ApiException ex)
             {
-                MessageBox.Show(ex.Message, "Błąd usuwania konta", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ApiErrorHandler.Show(ex, ApiOperation.DeleteProfile);
             }
             catch (HttpRequestException ex)
             {

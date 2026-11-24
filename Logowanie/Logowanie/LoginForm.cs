@@ -34,7 +34,7 @@ namespace Logowanie
 
             catch (ApiException ex)
             {
-                MessageBox.Show(ex.Message, "Błąd podczas logowania", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ApiErrorHandler.Show(ex, ApiOperation.Login);
             }
             catch (HttpRequestException ex)
             {
@@ -64,7 +64,7 @@ namespace Logowanie
             }
             catch (ApiException ex)
             {
-                MessageBox.Show(ex.Message, "Błąd podczas rejestracji", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ApiErrorHandler.Show(ex, ApiOperation.Register);
             }
             catch (HttpRequestException ex)
             {

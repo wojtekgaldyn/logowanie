@@ -5,13 +5,14 @@ using System.Text;
 
 namespace Logowanie
 {
-    internal class ApiException: Exception
+    public class ApiException: Exception
     {
         public HttpStatusCode StatusCode { get; }
-
+        public string ApiMessage { get; }
         public ApiException(HttpStatusCode statusCode, string message): base(message)
         {
             StatusCode = statusCode;
+            ApiMessage = message;
         }
     }
 }

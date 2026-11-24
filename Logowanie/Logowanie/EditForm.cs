@@ -26,9 +26,24 @@ namespace Logowanie
 
         private async void EdytujForm_Load(object sender, EventArgs e)
         {
-            User user = await api.DownloadProfile();
-            labelAktualnaNazwa.Text = user.displayName;
-            labelAktualneBio.Text = user.bio;
+            try
+            {
+                User user = await api.DownloadProfile();
+                labelAktualnaNazwa.Text = user.displayName;
+                labelAktualneBio.Text = user.bio;
+            }
+            catch (ApiException ex)
+{
+                ApiErrorHandler.Show(ex, ApiOperation.DownloadProfile);
+            }
+            catch (HttpRequestException ex)
+            {
+                MessageBox.Show("Błąd połączenia: " + ex.Message, "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Nieoczekiwany błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private async void buttonEdytujBio_Click(object sender, EventArgs e)
@@ -38,13 +53,17 @@ namespace Logowanie
                 User user = await api.EditProfile("bio", textBoxBio.Text);
                 labelAktualneBio.Text = user.bio;
             }
+            catch (ApiException ex)
+            {
+                ApiErrorHandler.Show(ex, ApiOperation.EditProfile);
+            }
             catch (HttpRequestException ex)
             {
-                MessageBox.Show("Brak połączenia z serwerem: " + ex.Message, "Błąd połączenia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Błąd połączenia: " + ex.Message, "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Nie udało się zaktualizować bio: " + ex.Message, "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(ex.Message, "Nieoczekiwany błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -55,13 +74,17 @@ namespace Logowanie
                 User user = await api.EditProfile("displayName", textBoxNazwa.Text);
                 labelAktualnaNazwa.Text = user.displayName;
             }
+            catch (ApiException ex)
+            {
+                ApiErrorHandler.Show(ex, ApiOperation.EditProfile);
+            }
             catch (HttpRequestException ex)
             {
-                MessageBox.Show("Brak połączenia z serwerem: " + ex.Message, "Błąd połączenia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Błąd połączenia: " + ex.Message, "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Nie udało się zaktualizować nazwy: " + ex.Message, "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(ex.Message, "Nieoczekiwany błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
