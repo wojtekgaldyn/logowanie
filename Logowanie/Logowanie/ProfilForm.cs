@@ -25,7 +25,7 @@ namespace Logowanie
             if (session.IsExpired)
             {
                 MessageBox.Show("Twoja sesja wygasła. Zaloguj się ponownie.");
-                this.Close();
+                DialogResult = DialogResult.Abort;
                 return;
             }
         }
@@ -63,30 +63,31 @@ namespace Logowanie
 
         private void buttonEdytuj_Click(object sender, EventArgs e)
         {
-            EditForm editForm = new EditForm(session);
-            this.Close();
-            editForm.ShowDialog();
-            this.Show();
+            using var editForm = new EditForm(session);
+            Hide();
+            try
+            {
+                editForm.ShowDialog(this);
+            }
+            finally
+            {
+                Show();
+                Activate();
+            }
+
+            ProfilForm_Load(this, EventArgs.Empty);
         }
 
         private async void buttonWyloguj_Click_1(object sender, EventArgs e)
         {
-            using HttpClient client = new HttpClient();
-            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(ApiClient.AuthScheme, session.Token);
-
             try
             {
-                HttpResponseMessage apiResponse = await client.PostAsync($"{ApiClient.BaseUrl}/api/auth/logout", null);
-                string result = await apiResponse.Content.ReadAsStringAsync();
-                if (!apiResponse.IsSuccessStatusCode)
-                {
-                    throw new Exception("Nie udało się wylogować: " + result);
-                }
-                else
-                {
-                    MessageBox.Show("Wylogowano pomyślnie.");
-                    this.Close();
-                }
+                await api.LogoutProfile();
+                DialogResult = DialogResult.OK;
+            }
+            catch (ApiException ex)
+            {
+                ApiErrorHandler.Show(ex, ApiOperation.DownloadProfile);
             }
             catch (HttpRequestException ex)
             {
@@ -100,10 +101,23 @@ namespace Logowanie
 
         private void usunButton_Click(object sender, EventArgs e)
         {
-            DeleteForm deleteForm = new DeleteForm(session);
-            this.Close();
-            deleteForm.ShowDialog();
-            this.Show();
+            using var deleteForm = new DeleteForm(session);
+            Hide();
+            DialogResult result;
+            try
+            {
+                result = deleteForm.ShowDialog(this);
+            }
+            finally
+            {
+                Show();
+                Activate();
+            }
+
+            if (result == DialogResult.OK)
+            {
+                DialogResult = DialogResult.Abort;
+            }
         }
     }
 }

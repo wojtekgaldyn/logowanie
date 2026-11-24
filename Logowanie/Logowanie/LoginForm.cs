@@ -26,10 +26,17 @@ namespace Logowanie
                 string token = loginResponse.Token;
                 DateTime expiresAt = loginResponse.ExpiresAt;
                 session = new Session(token, expiresAt);
-                var profilForm = new ProfilForm(session);
+                using var profilForm = new ProfilForm(session);
                 this.Hide();
-                profilForm.ShowDialog();
-                this.Show();
+                try
+                {
+                    profilForm.ShowDialog(this);
+                }
+                finally
+                {
+                    this.Show();
+                    this.Activate();
+                }
             }
 
             catch (ApiException ex)

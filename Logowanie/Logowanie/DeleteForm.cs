@@ -22,7 +22,7 @@ namespace Logowanie
             if (session.IsExpired)
             {
                 MessageBox.Show("Twoja sesja wygasła. Zaloguj się ponownie.");
-                this.Close();
+                DialogResult = DialogResult.Abort;
                 return;
             }
         }
@@ -33,7 +33,7 @@ namespace Logowanie
             {
                 await api.DeleteProfile(password);
                 MessageBox.Show("Konto zostało usunięte.");
-                this.Close();
+                DialogResult = DialogResult.OK;
             }
             catch (ApiException ex)
             {
@@ -51,10 +51,7 @@ namespace Logowanie
 
         private void wrocButton_Click(object sender, EventArgs e)
         {
-            var profilForm = new ProfilForm(session);
-            this.Close();
-            profilForm.ShowDialog();
-            this.Show();
+            DialogResult = DialogResult.Cancel;
         }
     }
 }

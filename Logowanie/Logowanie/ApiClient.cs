@@ -109,5 +109,15 @@ namespace Logowanie
                 throw new ApiException(apiResponse.StatusCode, error);
             }
         }
+        // Logout profile
+        public async Task LogoutProfile()
+        {
+            HttpResponseMessage apiResponse = await client.PostAsync($"{ApiClient.BaseUrl}/api/auth/logout", null);
+            if (!apiResponse.IsSuccessStatusCode)
+            {
+                string error = await apiResponse.Content.ReadAsStringAsync();
+                throw new ApiException(apiResponse.StatusCode, error);
+            }
+        }
     }
 }

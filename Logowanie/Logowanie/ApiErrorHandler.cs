@@ -11,7 +11,8 @@ namespace Logowanie
         Register,
         DownloadProfile,
         EditProfile,
-        DeleteProfile
+        DeleteProfile,
+        LogoutProfile
     }
     public static class ApiErrorHandler
     {
@@ -86,6 +87,7 @@ namespace Logowanie
                 ApiOperation.DownloadProfile => "Błąd pobierania profilu",
                 ApiOperation.EditProfile => "Błąd edycji profilu",
                 ApiOperation.DeleteProfile => "Błąd usuwania konta",
+                ApiOperation.LogoutProfile => "Błąd wylogowywania",
                 _ => "Błąd API"
             };
             MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Error);

@@ -90,10 +90,7 @@ namespace Logowanie
 
         private void butonPowrot_Click(object sender, EventArgs e)
         {
-            var profilForm = new ProfilForm(session);
-            this.Close();
-            profilForm.ShowDialog();
-            this.Show();
+            DialogResult = DialogResult.Cancel;
         }
     }
 }
