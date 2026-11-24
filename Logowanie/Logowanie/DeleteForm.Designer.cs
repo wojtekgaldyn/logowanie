@@ -1,6 +1,6 @@
 ﻿namespace Logowanie
 {
-    partial class UsuwanieProfilu
+    partial class DeleteForm
     {
         /// <summary>
         /// Required designer variable.
@@ -57,6 +57,7 @@
             usunTextBox.MouseState = MaterialSkin.MouseState.OUT;
             usunTextBox.Multiline = false;
             usunTextBox.Name = "usunTextBox";
+            usunTextBox.Password = true;
             usunTextBox.Size = new Size(294, 50);
             usunTextBox.TabIndex = 15;
             usunTextBox.Text = "";
@@ -104,7 +105,7 @@
             wrocButton.UseVisualStyleBackColor = false;
             wrocButton.Click += wrocButton_Click;
             // 
-            // UsuwanieProfilu
+            // DeleteForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -113,7 +114,7 @@
             Controls.Add(usunProfilButton);
             Controls.Add(usunTextBox);
             Controls.Add(label1);
-            Name = "UsuwanieProfilu";
+            Name = "DeleteForm";
             Text = "UsuwanieProfilu";
             ResumeLayout(false);
             PerformLayout();

@@ -5,18 +5,18 @@ using System.Text.Json.Serialization;
 
 namespace Logowanie
 {
-    public class Uzytkownik
+    public class User
     {
         [JsonPropertyName("id")]
-        public string Id { get; set; }
+        public string id { get; set; }
 
         [JsonPropertyName("email")]
-        public string Email {  get; set; }
+        public string email {  get; set; }
 
         [JsonPropertyName("displayName")]
-        public string NazwaUzytkownika { get; set; }
+        public string displayName { get; set; }
 
         [JsonPropertyName("bio")]
-        public string Bio {  get; set; }
+        public string bio {  get; set; }
     }
 }

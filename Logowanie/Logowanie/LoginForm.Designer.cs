@@ -1,6 +1,6 @@
 ﻿namespace Logowanie
 {
-    partial class Form1
+    partial class LoginForm
     {
         /// <summary>
         ///  Required designer variable.
@@ -111,6 +111,7 @@
             TextBoxHaslo.MouseState = MaterialSkin.MouseState.OUT;
             TextBoxHaslo.Multiline = false;
             TextBoxHaslo.Name = "TextBoxHaslo";
+            TextBoxHaslo.Password = true;
             TextBoxHaslo.Size = new Size(243, 50);
             TextBoxHaslo.TabIndex = 16;
             TextBoxHaslo.Text = "";
@@ -147,6 +148,7 @@
             textBoxHasloRejestracja.MouseState = MaterialSkin.MouseState.OUT;
             textBoxHasloRejestracja.Multiline = false;
             textBoxHasloRejestracja.Name = "textBoxHasloRejestracja";
+            textBoxHasloRejestracja.Password = true;
             textBoxHasloRejestracja.Size = new Size(243, 50);
             textBoxHasloRejestracja.TabIndex = 18;
             textBoxHasloRejestracja.Text = "";
@@ -190,7 +192,7 @@
             buttonRejestracja.UseVisualStyleBackColor = true;
             buttonRejestracja.Click += buttonRejestracja_Click_1;
             // 
-            // Form1
+            // LoginForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -204,7 +206,7 @@
             Controls.Add(materialButtonLogowanie);
             Controls.Add(label2);
             Controls.Add(label1);
-            Name = "Form1";
+            Name = "LoginForm";
             Text = "Logowanie";
             ResumeLayout(false);
             PerformLayout();

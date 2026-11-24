@@ -1,6 +1,6 @@
 ﻿namespace Logowanie
 {
-    partial class EdytujForm
+    partial class EditForm
     {
         /// <summary>
         /// Required designer variable.

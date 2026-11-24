@@ -5,15 +5,15 @@ using System.Text.Json.Serialization;
 
 namespace Logowanie
 {
-    internal class OdpowiedzNaLogowanie
+    public class LoginResponse
     {
         [JsonPropertyName("token")]
         public string Token { get; set; }
 
         [JsonPropertyName("expiresAt")]
-        public string ExpiresAt { get; set; }
+        public DateTime ExpiresAt { get; set; }
 
         [JsonPropertyName("user")]
-        public Uzytkownik Uzytkownik { get; set; }
+        public User Uzytkownik { get; set; }
     }
 }

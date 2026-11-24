@@ -8,21 +8,21 @@ namespace Logowanie
     internal class Item
     {
         [JsonPropertyName("id")]
-        public string Id { get; set; }
+        public string id { get; set; }
 
         [JsonPropertyName("name")]
-        public string Name { get; set; }
+        public string name { get; set; }
 
         [JsonPropertyName("description")]
-        public string Description { get; set; }
+        public string description { get; set; }
 
         [JsonPropertyName("price")]
-        public decimal Price { get; set; }
+        public decimal price { get; set; }
 
         [JsonPropertyName("addedAt")]
-        public string AddedAt { get; set; }
+        public string addedAt { get; set; }
 
         [JsonPropertyName("quantity")]
-        public int Quantity { get; set; }
+        public int quantity { get; set; }
     }
 }

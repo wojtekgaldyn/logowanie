@@ -8,15 +8,15 @@ namespace Logowanie
     internal class ListOfItems
     {
         [JsonPropertyName("items")]
-        public List<Item> Items { get; set; }
+        public List<Item> items { get; set; }
 
         [JsonPropertyName("page")]
-        public int Page { get; set; }
+        public int page { get; set; }
 
         [JsonPropertyName("limit")]
-        public int Limit { get; set; }
+        public int limit { get; set; }
 
         [JsonPropertyName("total")]
-        public int Total { get; set; }
+        public int total { get; set; }
     }
 }
