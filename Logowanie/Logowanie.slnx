@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="Logowanie.Tests/Logowanie.Tests.csproj" Id="884d58ff-7d6f-44a5-8bbd-a8beabf1c211" />
   <Project Path="Logowanie/Logowanie.csproj" />
 </Solution>

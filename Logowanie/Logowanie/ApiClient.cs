@@ -12,10 +12,13 @@ namespace Logowanie
         public const string BaseUrl = "https://api.54-36-162-208.sslip.io";
         public const string AuthScheme = "Bearer";
 
-        public ApiClient(string? token = null)
+        public ApiClient(string? token = null) : this(new HttpClientHandler(), token)
         {   
+        }
+        public ApiClient(HttpMessageHandler handler, string? token = null)
+        {
             this.token = token;
-            client = new HttpClient();
+            client = new HttpClient(handler);
             if (!string.IsNullOrWhiteSpace(token))
             {
                 client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(AuthScheme, token);
