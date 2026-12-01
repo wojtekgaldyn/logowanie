@@ -8,7 +8,6 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
-using System.Net;
 using System.Net.Http;
 using System.Windows.Forms;
 namespace Logowanie

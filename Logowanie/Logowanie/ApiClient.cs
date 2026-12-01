@@ -8,7 +8,7 @@ namespace Logowanie
     public class ApiClient
     {
         private readonly HttpClient client;
-        private readonly string token;
+        private readonly string? token;
         public const string BaseUrl = "https://api.54-36-162-208.sslip.io";
         public const string AuthScheme = "Bearer";
 
@@ -41,7 +41,7 @@ namespace Logowanie
                 string error = await apiResponse.Content.ReadAsStringAsync();
                 throw new ApiException(apiResponse.StatusCode, error);
             }
-            return JsonSerializer.Deserialize<LoginResponse>(result);
+            return JsonSerializer.Deserialize<LoginResponse>(result) ?? throw new JsonException("API returned an empty profile response.");
         }
         // Register profile
         public async Task Register(string email, string password, string displayName)
@@ -70,7 +70,7 @@ namespace Logowanie
                 string error = await apiResponse.Content.ReadAsStringAsync();
                 throw new ApiException(apiResponse.StatusCode, error);
             }
-            LoginResponse response = JsonSerializer.Deserialize<LoginResponse>(result);
+            LoginResponse response = JsonSerializer.Deserialize<LoginResponse>(result) ?? throw new JsonException("API returned an empty profile response.");
             return response.Uzytkownik;
         }
         // Edit profile data
@@ -91,7 +91,7 @@ namespace Logowanie
                 string error = await apiResponse.Content.ReadAsStringAsync();
                 throw new ApiException(apiResponse.StatusCode, error);
             }
-            LoginResponse response = JsonSerializer.Deserialize<LoginResponse>(result);
+            LoginResponse response = JsonSerializer.Deserialize<LoginResponse>(result) ?? throw new JsonException("API returned an empty profile response.");
             return response.Uzytkownik;
         }
         // Delete profile
